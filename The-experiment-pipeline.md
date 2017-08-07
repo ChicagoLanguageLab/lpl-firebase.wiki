@@ -4,7 +4,7 @@ This page provides a broad overview of the workflow for setting up online experi
 
 Our lab's procedure for creating and deploying a new experiment consists of three major steps:
 
-1. [Building](TODO) the experiment as a standalone webpage (or set of webpages).
+1. [Building](Building-an-experiment) the experiment as a standalone webpage (or set of webpages).
 2. [Integrating](TODO) the experiment with Mechanical Turk and Firebase. This typically requires two sub-steps:
 
     - Passing data *to* the experiment through Mechanical Turk.
