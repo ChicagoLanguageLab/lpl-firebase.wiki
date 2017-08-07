@@ -2,11 +2,11 @@
 
 ### [The experiment pipeline](The-experiment-pipeline)
 
-Building the experiment
+[Building an experiment](Building-an-experiment)
 
-Integrating the experiment
+Integrating an experiment
 
-Publishing the experiment
+Publishing an experiment
 
 ### Using Firebase
 
