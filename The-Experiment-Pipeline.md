@@ -1,3 +1,5 @@
+This page provides a broad overview of the workflow for setting up online experiments and of how data moves through an experiment.
+
 ## Creating and deploying experiments 
 
 Our lab's procedure for creating and deploying a new experiment consists of three major steps:
