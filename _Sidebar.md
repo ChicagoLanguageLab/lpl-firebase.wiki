@@ -8,5 +8,9 @@ Integrating the experiment
 
 Publishing the experiment
 
-### Using Firebase <sup>Coming soon!</sup>
+### Using Firebase
+
+The database
+
+Firebase storage
 
