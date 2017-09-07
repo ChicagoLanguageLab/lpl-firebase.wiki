@@ -1,72 +1,63 @@
-At a minimum, experiments are built using HTML, CSS, and JavaScript. All experiments to date have also relied on the following libraries and frameworks:
+At a minimum, experiments are built using HTML, CSS, and JavaScript. Nearly all experiments to date have also relied on the following libraries:
 
 - [jQuery](https://jquery.com/)
 - [Bootstrap](https://v4-alpha.getbootstrap.com/)
 - [Underscore.js](http://underscorejs.org/)
 - [jsPsych](http://www.jspsych.org/)
 
-You should have a general understanding of these, as well as the basics of HTML, CSS, and JavaScript, before you attempt to build your own an experiment.
+Some past experiment have also made use of [Handlebars](http://handlebarsjs.com/). However, this is no longer recommended. Please use custom jsPsych plugins instead.
+
+You should have a general understanding of these libraries, as well as the basics of HTML, CSS, and JavaScript, before you attempt to build your own an experiment.
 
 ## Key components of an experiment
 
 ### experiment.html
 
-The file containing an experiment's HTML code should be named `experiment.html` and placed in a folder that provides a descriptive name for the experiment. For example, the HTML page that contains our "adaptation" experiment is located at `adaptation/experiment.html`. Any other HTML files required by the experiment should be kept in the same folder.
-
-### main.js
-
-The JavaScript file that defines the structure of and runs the experiment should be named `main.js` and placed in `static/js/$experiment_name/`. For example, the `main.js` file belonging to the "adaptation" experiment is located at `static/js/adaptation/main.js`.
-
-Contrary to the jsPsych tutorial, I prefer to use HTML files *only* for HTML, with all JavaScript and CSS code in their own files. Thus, my version of the "Hello, world!" tutorial would look something like this:
-
-`experiment.html`:
+This file contains the HTML backbone of the experiment. In most cases, it is quite minimalistic and will look something like this: 
 
     <!doctype html>
     <html>
         <head>
-            <title>My experiment</title>
-            <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-            <script src="jspsych-5.0/jspsych.js"></script>
-            <script src="jspsych-5.0/plugins/jspsych-text.js"></script>
-            <script src="main.js"></script>
-            <link href="jspsych-5.0/css/jspsych.css" rel="stylesheet" type="text/css"></link>
+            <title>Language Processing Study</title>
+    
+            <meta charset="utf-8">
+            <meta http-equiv="X-UA-Compatible" content="IE=edge">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            
+            <!-- CSS and JavaScript includes here -->
+            ...
+            <!-- End includes -->
         </head>
         <body>
+          <div id="progress-bar"></div>
+          <div id="jspsych-target"><div id="load-text" class="very-large">Loading experiment</div></div>
         </body>
     </html>
 
-`main.js`:
+This file should be placed in the public directory inside a folder that provides a descriptive name for the experiment. For example, the HTML page that contains our "adaptation" experiment is located at `adaptation/experiment.html`. Any other HTML files required by the experiment should be kept in the same folder.
 
-    var hello_trial = {
-        type: 'text',
-        text: 'Hello world!'
-    }
+### ad.html
 
-    jsPsych.init({
-        timeline: [ hello_trial ]
-    })
+This file contains the HTML code for the page used to advertize the experiment on Amazon Mechanical Turk. Please see [Integrating an experiment with other services](Integrating-an-experiment-with-other-services) for more information on ad pages.
 
-### data.js
+### $experiment.main.js
 
-Static data required by an experiment should be contained in a file titled `data.js` file and placed in the same location as `main.js`. For example, if you need to store a global list of audio file names, you would write your `data.js` file like so:
+This file runs your experiment. In a very minimalistic experiment, it might serve to both create the experiment's structure and initialize it in jsPsych; in a more complex experiment, it can create an instance of your Experiment class (see below) and initialize it. This file, and all other JavaScript files, should be placed in `static/js/$experiment/`. For example, `adaptation.main.js` is located at `static/js/adaptation/adaptation.main.js`.
 
-    # $experiment_name/data.js
-    # Contains static data for $experiment_name
+### $experiment.experiment.js
+
+In complex experiments, this file houses the constructor for the Experiment class. For example, `adaptation.main.js` contains the constructor for the `AdaptationExperiment` class, which is used to create an instance of the experiment based on parameters collected from `params.json` and from any parameters passed via the URL. It should be kept in the same location as `adaptation.main.js`.
+
+### $experiment.data.js
+
+_Important: The use of an $experiment.data.js file is no longer the lab's preferred method for housing static input data. Please use JSON instead. For an example of how to do this, please refer to the adaptation experiment._
+
+In older or not-yet-refactored experiments, static data required by the experiment is contained in a file titled `$experiment.data.js` and is stored in the same location as `$experiment.main.js`. For example, a global list of audio file names would be defined in `$experiment.data.js` like so:
+
+    # $experiment/$experiment.data.js
+    # Contains static data for $experiment
 
     audio_files = ['foo.wav', 'bar.wav', 'baz.wav'];
-
-You would then also need to include this file in `experiment.html` by adding the following code between its `<head>` tags:
-
-     <script src="../static/js/$experiment_name/data.js"></script>
-
-### utils.js
-
-At present, `utils.js` is confusing. Many experiments use two files with this name:
-
-- `static/js/$experiment_name/utils.js` contains functions specific to `$experiment_name`. 
-- `static/js/utils/utils.js` contains functions that are used in multiple experiments. 
-
-To keep things uncluttered, I have generally preferred to reserve `main.js` for defining the experiment's structure and initializing the experiment *only*, while all functions that are required to actually create experiment blocks go in `static/js/$experiment_name/utils.js`. However, due to the confusing naming and certain cases of overlap between `static/js/utils/utils.js` and other `utils.js` files, plans to alter this convention should be implemented soon.
 
 ## Writing an experiment
 
@@ -90,7 +81,39 @@ A complete experiment contains the following items:
     - Thank-you message
     - Survey code<sup>[1](#footnote1)</sup>
 
-So far, all of these items have been included in a single HTML document, but this is messy. Plans to refactor existing code are in the works.
+
+Contrary to jsPsych's "Hello, world!" tutorial, I prefer to use HTML files _only_ for HTML, with all JavaScript and CSS code contained their own files. Thus, my version of the "Hello, world!" experiment would look something like this:
+
+`experiment.html`:
+
+    <!doctype html>
+    <html>
+        <head>
+            <title>My experiment</title>
+
+            <script src="../static/lib/jquery-3.2.1/js/jquery.min.js"></script>
+            <script src="../static/lib/jspsych-5.0.3/js/jspsych.js" type="text/javascript"></script>
+            <script src="../static/lib/jspsych-5.0.3/plugins/jspsych-text.js" type="text/javascript"></script>
+            <script src="../static/js/hello-world/hello-world.main.js"></script>
+
+            <link href="../static/lib/jspsych-5.0.3/css/jspsych.css" rel="stylesheet" type="text/css"></link>
+        </head>
+        <body>
+        </body>
+    </html>
+
+`hello-world.main.js`:
+
+    var hello_trial = {
+        type: 'text',
+        text: 'Hello world!'
+    }
+
+    $(document).ready(function() {
+        jsPsych.init({
+            timeline: [ hello_trial ]
+        });
+    });
 
 ***
 
