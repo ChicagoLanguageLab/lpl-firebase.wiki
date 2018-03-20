@@ -14,9 +14,9 @@ Our lab's procedure for creating and deploying a new experiment consists of thre
 
 ## Data flow 
 
-For a basic experiment, data is passed in three stages:
+For a basic experiment, data moves in three stages:
 
-1. Mechanical Turk passes data to the experiment's [ad page](TODO).
+1. Mechanical Turk provides data to the experiment's [ad page](TODO).
 2. The ad page passes data to the webpage that is hosting the experiment.
 3. The webpage passes data to Firebase. There are two components to this:
     - Sending data to the [database](TODO).
