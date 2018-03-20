@@ -1,11 +1,11 @@
-At a minimum, experiments are built using HTML, CSS, and JavaScript. Nearly all experiments to date have also relied on the following libraries:
+At minimum, experiments are built using HTML, CSS, and JavaScript. Nearly all experiments to date have also relied on the following libraries:
 
 - [jQuery](https://jquery.com/)
 - [Bootstrap](https://v4-alpha.getbootstrap.com/)
 - [Underscore.js](http://underscorejs.org/)
 - [jsPsych](http://www.jspsych.org/)
 
-Some past experiments have also made use of [Handlebars](http://handlebarsjs.com/). However, this is no longer recommended. Please use custom jsPsych plugins instead.
+Some past experiments have also made use of [Handlebars](http://handlebarsjs.com/). However, this is no longer our standard practice. If possible, write a custom plugin for jsPsych, instead.
 
 You should have a general understanding of these libraries, as well as the basics of HTML, CSS, and JavaScript, before you attempt to build your own experiment.
 
