@@ -1,5 +1,3 @@
-# Mechanical Turk integration
-
 Once you have an experiment coded, the next step is to be able to direct Mechanical Turk users to your experiment. Integrating experiments with Mechanical Turk requires one or two components:
 
 1. An "ad page" or "HIT"
