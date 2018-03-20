@@ -1,10 +1,10 @@
-Welcome to the wiki for the Language Processing Lab's online projects! (PI: Professor Ming Xiang, University of Chicago)
+Welcome to the wiki for the Language Processing Lab's online projects!
 
 This wiki is intended to help researchers working in or using the lab understand our existing code and guide them through the basics of creating their own experiments. It will cover building experiments using jsPsych and other useful JavaScript libraries, integrating projects with Firebase and JotForm, and using Amazon Mechanical Turk to publish experiments and pay subjects, as well as best practices for code-writing, Firebase, GitHub, and MTurk.
 
 ### Useful Links
 
-If you are new to writing code in HTML, CSS, and JavaScript/jQuery, I recommend starting with some tutorials such as those at the following sites:
+If you are new to writing code in HTML, CSS, and JavaScript/jQuery, I recommend starting with some tutorials:
 
 - w3schools: <https://www.w3schools.com/>
 - Codeacademy: <https://www.codecademy.com/>
