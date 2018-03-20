@@ -8,7 +8,7 @@ This takes place in two steps. First, Firebase and all necessary Firebase servic
     <script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-database.js"></script>
     <script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-storage.js"></script>
 
-Then, the Firebase project must be initialized in `$experiment.main.js$ so that the experiment can communicate with it:
+Then, the Firebase project must be initialized in `$experiment.main.js` so that the experiment can communicate with it:
 
     var config = {
         apiKey: "API_KEY",
