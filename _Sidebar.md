@@ -1,12 +1,18 @@
 ### [Home](Home)
 
-### [The experiment pipeline](The-experiment-pipeline)
+### The Experiment Pipeline
 
-[Building an experiment](Building-an-experiment)
+[Overview](The-experiment-pipeline)
 
-Integrating an experiment
+1. [Building an experiment](Building-an-experiment)
 
-Publishing an experiment
+2. Integration
+
+    a. [With Mechanical Turk](Mechanical-Turk-integration)
+
+    b. [With Firebase](Firebase-integration)
+
+3. [Publishing an experiment](Publishing-an-experiment)
 
 ### Using Firebase
 
