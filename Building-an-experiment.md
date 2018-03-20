@@ -42,17 +42,21 @@ This file contains the HTML code for the page used to advertize the experiment o
 
 ### $experiment.main.js
 
-This file runs your experiment. In a very minimalistic experiment, it might serve to both create the experiment's structure and initialize it in jsPsych; in a more complex experiment, it can create an instance of your Experiment class (see below) and initialize it. This file, and all other JavaScript files, should be placed in `static/js/$experiment/`. For example, `adaptation.main.js` is located at `static/js/adaptation/adaptation.main.js`.
+This file runs your experiment. In a very small experiment, it might serve to both create the experiment's structure and initialize it in jsPsych; in a more complex experiment, it can create an instance of your Experiment class (see below) and initialize it. This file, and all other JavaScript files, should be placed in `$experiment/resources/js/`. For example, `adaptation.main.js` is located at `adaptation/resources/js/adaptation.main.js`.
 
 ### $experiment.experiment.js
 
-In complex experiments, this file houses the constructor for the Experiment class. For example, `adaptation.main.js` contains the constructor for the `AdaptationExperiment` class, which is used to create an instance of the experiment based on parameters collected from `params.json` and from any parameters passed via the URL. It should be kept in the same location as `adaptation.main.js`.
+In complex experiments, this file houses the constructor for the Experiment class. For example, `adaptation.main.js` contains the constructor for the `AdaptationExperiment` class, which is used to create an instance of the experiment based on parameters collected from `adaptation.data.json` and from any parameters passed via the URL. It should be kept in the same location as `adaptation.main.js`.
+
+### $experiment.data.json
+
+This file holds static data for your experiment. At a minimum, it contains the values that make up the _preamble_ (welcome text, consent form, demographics form, and initial instructions) of the experiment. Anything you want to store–conditions, file names, etc.—can go in here. It is stored in `$experiment/resources/data/`.
 
 ### $experiment.data.js
 
 _Important: The use of an $experiment.data.js file is no longer the lab's preferred method for housing static input data. Please use JSON instead. For an example of how to do this, please refer to the adaptation experiment._
 
-In older or not-yet-refactored experiments, static data required by the experiment is contained in a file titled `$experiment.data.js` and is stored in the same location as `$experiment.main.js`. For example, a global list of audio file names would be defined in `$experiment.data.js` like so:
+In older or not-yet-refactored experiments, static data required by the experiment is contained in a file titled `$experiment.data.js` and is stored in `$experiment/resources/data/`. For example, a global list of audio file names would be defined in `$experiment.data.js` like so:
 
     # $experiment/$experiment.data.js
     # Contains static data for $experiment
