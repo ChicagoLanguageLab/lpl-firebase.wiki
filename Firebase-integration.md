@@ -37,7 +37,9 @@ The checking occurs in `$experiment.main.js`, using the following code:
 
 ### 3. Saving data to Firebase Storage
 
-By default, this happens at the very end of the experiment, right before the worker is given their study code. You can choose how often to save workers' data as they take the study. Simply call `saveData(jsPsych.data.dataAsCSV(), dataRef);` to save all data up to that point. _Subsequent saves will overwrite the previous data._
+By default, this happens at the very end of the experiment, right before the worker is given their study code. You can choose how often to save workers' data as they take the study. Simply call `saveData(jsPsych.data.dataAsCSV(), dataRef);` to save all data up to the current trial.
+
+_Subsequent saves will overwrite the previous data._
 
 ### 4. Adding the worker to the database
 
