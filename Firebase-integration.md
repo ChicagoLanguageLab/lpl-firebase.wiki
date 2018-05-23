@@ -4,18 +4,22 @@ The experiment template provided in `templates/basic` comes with Firebase integr
 
 This takes place in two steps. First, Firebase and all necessary Firebase services must be included in `experiment.html`:
 
-    <script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-database.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-storage.js"></script>
+```HTML
+<script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-database.js"></script>
+<script src="https://www.gstatic.com/firebasejs/4.10.1/firebase-storage.js"></script>
+```
 
 Then, the Firebase project must be initialized in `$experiment.main.js` so that the experiment can communicate with it:
 
-    var config = {
-        apiKey: "API_KEY",
-        databaseURL: "https://PROJECT_NAME.firebaseio.com/",
-        storageBucket: "gs://PROJECT_NAME.appspot.com"
-    };
-    firebase.initializeApp(config);
+```JavaScript
+var config = {
+    apiKey: "API_KEY",
+    databaseURL: "https://PROJECT_NAME.firebaseio.com/",
+    storageBucket: "gs://PROJECT_NAME.appspot.com"
+};
+firebase.initializeApp(config);
+```
 
 ### 2. Checking the experiment's database for the worker's Worker ID
 
@@ -23,17 +27,20 @@ This prevents repeat attempts, but note that it doesn't prevent workers from att
 
 The checking occurs in `$experiment.main.js`, using the following code:
 
-    checkWorker(jsPsych.data.urlVariables().workerId, '$experiment').then(function(snapshot) {
-        if(snapshot.val() && snapshot.val().complete == 1) {
-          // Worker has done the experiment (or a similar one)
-          clearInterval(loadInterval);
-          $('#load-text').remove();
-          showError();
-        }
-        else {
-          // Worker has not done the experiment before
-          attemptLoad("resources/data/$experiment.data.json");
-        }
+```JavaScript
+checkWorker(jsPsych.data.urlVariables().workerId, '$experiment').then(function(snapshot) {
+    if(snapshot.val() && snapshot.val().complete == 1) {
+      // Worker has done the experiment (or a similar one)
+      clearInterval(loadInterval);
+      $('#load-text').remove();
+      showError();
+    }
+    else {
+      // Worker has not done the experiment before
+      attemptLoad("resources/data/$experiment.data.json");
+    }
+}
+```
 
 ### 3. Saving data to Firebase Storage
 
