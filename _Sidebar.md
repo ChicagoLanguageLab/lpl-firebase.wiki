@@ -2,21 +2,21 @@
 
 ### The Experiment Pipeline
 
-[Overview](The-experiment-pipeline)
+1. [Overview](The-experiment-pipeline)
 
-1. [Building an experiment](Building-an-experiment)
+2. [Building an experiment](Building-an-experiment)
 
-2. Integration
+3. Integration
 
     a. [With Mechanical Turk](Mechanical-Turk-integration)
 
     b. [With Firebase](Firebase-integration)
 
-3. [Publishing an experiment](Publishing-an-experiment)
+4. [Publishing an experiment](Publishing-an-experiment)
 
 ### Using Firebase
 
-The database
+1. The database
 
-Firebase storage
+2. Firebase storage
 
