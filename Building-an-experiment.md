@@ -15,24 +15,26 @@ You should have a general understanding of these libraries, as well as the basic
 
 This file contains the HTML backbone of the experiment. In most cases, it is quite minimalistic and will look something like this: 
 
-    <!doctype html>
-    <html>
-        <head>
-            <title>Language Processing Study</title>
+```HTML
+<!doctype html>
+<html>
+    <head>
+        <title>Language Processing Study</title>
     
-            <meta charset="utf-8">
-            <meta http-equiv="X-UA-Compatible" content="IE=edge">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
             
-            <!-- CSS and JavaScript includes here -->
-            ...
-            <!-- End includes -->
-        </head>
-        <body>
-          <div id="progress-bar"></div>
-          <div id="jspsych-target"><div id="load-text" class="very-large">Loading experiment</div></div>
-        </body>
-    </html>
+        <!-- CSS and JavaScript includes here -->
+        [...]
+        <!-- End includes -->
+    </head>
+    <body>
+      <div id="progress-bar"></div>
+      <div id="jspsych-target"><div id="load-text" class="very-large">Loading experiment</div></div>
+    </body>
+</html>
+```
 
 This file should be placed in the public directory inside a folder that provides a descriptive name for the experiment. For example, the HTML page that contains our "adaptation" experiment is located at `adaptation/experiment.html`. Any other HTML files required by the experiment should be kept in the same folder.
 
@@ -58,10 +60,12 @@ _Important: The use of an $experiment.data.js file is no longer the lab's prefer
 
 In older or not-yet-refactored experiments, static data required by the experiment is contained in a file titled `$experiment.data.js` and is stored in `$experiment/resources/data/`. For example, a global list of audio file names would be defined in `$experiment.data.js` like so:
 
-    # $experiment/$experiment.data.js
-    # Contains static data for $experiment
+```JavaScript
+// $experiment/$experiment.data.js
+// Contains static data for $experiment
 
-    audio_files = ['foo.wav', 'bar.wav', 'baz.wav'];
+audio_files = ['foo.wav', 'bar.wav', 'baz.wav'];
+```
 
 ## Writing an experiment
 
@@ -90,34 +94,38 @@ Contrary to jsPsych's "Hello, world!" tutorial, I prefer to use HTML files _only
 
 `experiment.html`:
 
-    <!doctype html>
-    <html>
-        <head>
-            <title>My experiment</title>
+```HTML
+<!doctype html>
+<html>
+    <head>
+        <title>My experiment</title>
 
-            <script src="../static/lib/jquery-3.2.1/js/jquery.min.js"></script>
-            <script src="../static/lib/jspsych-5.0.3/js/jspsych.js" type="text/javascript"></script>
-            <script src="../static/lib/jspsych-5.0.3/plugins/jspsych-text.js" type="text/javascript"></script>
-            <script src="../static/js/hello-world/hello-world.main.js"></script>
+        <script src="../static/lib/jquery-3.2.1/js/jquery.min.js"></script>
+        <script src="../static/lib/jspsych-5.0.3/js/jspsych.js" type="text/javascript"></script>
+        <script src="../static/lib/jspsych-5.0.3/plugins/jspsych-text.js" type="text/javascript"></script>
+        <script src="../static/js/hello-world/hello-world.main.js"></script>
 
-            <link href="../static/lib/jspsych-5.0.3/css/jspsych.css" rel="stylesheet" type="text/css"></link>
-        </head>
-        <body>
-        </body>
-    </html>
+        <link href="../static/lib/jspsych-5.0.3/css/jspsych.css" rel="stylesheet" type="text/css"></link>
+    </head>
+    <body>
+    </body>
+</html>
+```
 
 `hello-world.main.js`:
 
-    var hello_trial = {
-        type: 'text',
-        text: 'Hello world!'
-    }
+```JavaScript
+var hello_trial = {
+    type: 'text',
+    text: 'Hello world!'
+}
 
-    $(document).ready(function() {
-        jsPsych.init({
-            timeline: [ hello_trial ]
-        });
+$(document).ready(function() {
+    jsPsych.init({
+        timeline: [ hello_trial ]
     });
+});
+```
 
 ***
 
