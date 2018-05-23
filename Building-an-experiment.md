@@ -129,4 +129,4 @@ $(document).ready(function() {
 
 ***
 
-<a name="footnote1">1</a>: See [Integrating an experiment with other services](Integrating-an-experiment-with-other-services) for more information on survey codes.
+<a name="footnote1">1</a>: See [Mechanical Turk integration](Mechanical-Turk-integration) for more information on survey codes.
