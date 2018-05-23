@@ -21,6 +21,8 @@ var config = {
 firebase.initializeApp(config);
 ```
 
+The API key can be found on the Project Settings page in the Firebase Console.
+
 ### 2. Checking the experiment's database for the worker's Worker ID
 
 This prevents repeat attempts, but note that it doesn't prevent workers from attempting to cheat by entering the same code into their HIT multiple times or entering bogus codes.
@@ -44,7 +46,7 @@ checkWorker(jsPsych.data.urlVariables().workerId, '$experiment').then(function(s
 
 ### 3. Saving data to Firebase Storage
 
-By default, this happens at the very end of the experiment, right before the worker is given their study code. You can choose how often to save workers' data as they take the study. Simply call `saveData(jsPsych.data.dataAsCSV(), dataRef);` to save all data up to the current trial.
+By default, this happens at the very end of the experiment, right before the worker is given their study code. You can choose how often to save workers' data as they take the study. Simply call `saveData(jsPsych.data.dataAsCSV(), dataRef);` within a trial (usually within `on_finish`) to save all data up to the current trial.
 
 _Subsequent saves will overwrite the previous data._
 
