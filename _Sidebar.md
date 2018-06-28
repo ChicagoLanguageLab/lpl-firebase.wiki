@@ -14,7 +14,7 @@
 
 ### Using Firebase
 
-1. The database
+1. [The database](The-Firebase-database)
 
-2. Firebase storage
+2. [Firebase storage](Firebase-storage)
 
