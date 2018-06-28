@@ -12,8 +12,6 @@
 
     b. [With Firebase](Firebase-integration)
 
-4. [Publishing an experiment](Publishing-an-experiment)
-
 ### Using Firebase
 
 1. The database
