@@ -21,18 +21,18 @@
 
 ### Experiments
 
-- [Adaptation](adaptation)
+- [Adaptation](Adaptation-Experiment)
 
-- [Negation](negation)
+- [Negation](Negation-Experiment)
 
-- [Nordmeyer Replication](nordmeyer)
+- [Nordmeyer Replication](Nordmeyer-Experiment)
 
-- [OSPAN Implementation](ospan)
+- [OSPAN Implementation](OSPAN)
 
-- [Priming](priming)
+- [Priming](Priming-Experiment)
 
-- [VMM Production](vm-production)
+- [VMM Production](VMM-Production Experiment)
 
-- [VMM Recall](vm-recall)
+- [VMM Recall](VMM-Recall Experiment)
 
-- [VW Production](vw-production)
+- [VW Production](VW-Production Experiment)
