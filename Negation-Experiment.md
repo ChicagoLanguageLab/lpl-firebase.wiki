@@ -1,3 +1,45 @@
+## Overview
+
+At its most basic, this experiment displays sets of colored shapes to subjects alongside a statement describing (or not describing) the shapes. The subject decides whether or not the statement is true.
+
+## Trial variables
+
+Trials are modified along a number of dimensions. On top of this, there are multiple possible versions of the experiment (see "Flags" below).
+
+#### `polarity`
+
+Values: `"positive"`, `"negative"`
+
+Determines whether or not the statement paired with the shapes will be positive ("The triangles **are*...") or negative ("The squares **are not*...").
+
+
+#### `is_true`
+
+Values: `true`, `false`
+
+Determines whether or not the statement paired with the shapes will be true or false. False statements are produced by changing the color of the target shape so that it is not the same as the target color. In other words, the target shape and target color will always be present in the statement; the target shape may or may not be the target color.
+
+#### `coloring`
+
+Values: `"random"`, `"categorical"`
+
+This factor is only relevant with non-`1shape` conditions (see below). Non-target shapes that are not the target color will be colored either in groups or three (`"categorical"`), or randomly (`"random"`).
+
+#### `distribution`
+
+Values: Objects of the format:
+
+```
+    {
+        "tag": ...,
+        "targets": ...,
+        "color_ntarget": ...,
+        "other": ...
+      }
+```
+
+This encodes data about the ratio of target_shapes of the target color (or a false color), non-target shapes of the target color, and non-target shapes of the non-target color. There are always either 3 target shapes or 1 target shape (determined by the experiment version. There may be 0, 3, 6, or 9 non-target shapes of the target color, and 9, 6, 3, or 0 non-target shapes of the non-target color, respectively.
+
 ## Flags
 
 This experiment when through a large number of iterations and is probably impossible to understand. Using URL parameters, the following aspects of the experimental design can be edited:
