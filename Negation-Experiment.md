@@ -1,6 +1,6 @@
 ## Flags
 
-This experiment when through a large number of iterations. Using URL parameters, the following aspects of the experimental design can be edited:
+This experiment when through a large number of iterations and is probably impossible to understand. Using URL parameters, the following aspects of the experimental design can be edited:
 
 1. `version=`
 
@@ -44,6 +44,8 @@ This experiment when through a large number of iterations. Using URL parameters,
     3. If the version is any other two-display version:
 
         - `1shape` – The context and target shapes are always the same.
+
+_**Note:**_ "Question" versions use only one shape per trial by default, i.e., they are all "display". All two-screen versions use only "reg" prompts, i.e., prompts are always of the format, "The {target_shape}s {are/are not} {target_color}.".
 
 3. `color_condition=`
 
