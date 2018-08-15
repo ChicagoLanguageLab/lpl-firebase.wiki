@@ -27,14 +27,14 @@ This factor is only relevant with non-`1shape` conditions (see below). Non-targe
 
 #### `distribution`
 
-Values: Objects of the format:
+Values:
 
 ```
-    {
-        "tag": ...,
-        "targets": ...,
-        "color_ntarget": ...,
-        "other": ...
+{
+    "tag": ...,
+    "targets": ...,
+    "color_ntarget": ...,
+    "other": ...
       }
 ```
 
