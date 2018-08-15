@@ -35,7 +35,7 @@ Values:
     "targets": ...,
     "color_ntarget": ...,
     "other": ...
-      }
+}
 ```
 
 This encodes data about the ratio of target_shapes of the target color (or a false color), non-target shapes of the target color, and non-target shapes of the non-target color. There are always either 3 target shapes or 1 target shape (determined by the experiment version. There may be 0, 3, 6, or 9 non-target shapes of the target color, and 9, 6, 3, or 0 non-target shapes of the non-target color, respectively.
