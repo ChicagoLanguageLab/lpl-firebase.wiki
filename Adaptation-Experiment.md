@@ -4,13 +4,13 @@ This experiment determines subjects' baseline scale for the adjectives "tall", "
 
 ## Flags
 
-1. `condition`
+1. `condition=`
 
     - `ambiguous` – The "exposure" phase of the experiment is structured around the subject's most ambiguous scale point.
 
     - `prototypical` – The "exposure" phase of the experiment is structured around either the most or least prototypical scale point.
 
-2. `subcondition`
+2. `subcondition=`
 
     1. Ambiguous condition:
 
@@ -30,7 +30,7 @@ This experiment determines subjects' baseline scale for the adjectives "tall", "
 
         - `too` – The interlocutor asserts that the most prototypical scale point is **too** {adjective}. The question the interlocutor poses during posttest trials asks if the object pictured is "too {adjective}".
 
-3. `voice`
+3. `voice=`
 
     - `en` – The interlocutor is a female-sounding native speaker of English.
 
